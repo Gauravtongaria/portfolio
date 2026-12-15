@@ -743,3 +743,16 @@ button { background: none; font: inherit; color: inherit; cursor: pointer; }
   .status-chips { gap: 8px 12px; }
   .status-chip { font-size: 12px; gap: 5px; }
 }
+
+/* ============ About: My Approach as a full-width closing band ============ */
+.about { flex-wrap: wrap; }
+.approach--wide {
+  flex: 0 0 100%;
+  display: grid; grid-template-columns: 260px 1fr; gap: 40px; align-items: center;
+  padding: 28px 32px;
+}
+.approach--wide p { font-size: 16px; line-height: 1.6; max-width: 760px; }
+@media (max-width: 768px) {
+  .approach--wide { grid-template-columns: 1fr; gap: 16px; padding: 20px; }
+  .approach--wide p { font-size: 14px; }
+}
