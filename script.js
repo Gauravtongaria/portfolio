@@ -71,3 +71,52 @@ function updateActive() {
 }
 window.addEventListener('scroll', updateActive, { passive: true });
 updateActive();
+
+// Contact panel
+(function () {
+  var modal = document.getElementById('contactModal');
+  if (!modal || typeof modal.showModal !== 'function') return;  // old browsers: link falls back to #connect
+  var opener = null;
+  document.querySelectorAll('[data-open-contact]').forEach(function (btn) {
+    btn.addEventListener('click', function (e) {
+      e.preventDefault(); opener = btn; modal.showModal();
+    });
+  });
+  modal.querySelectorAll('[data-close-contact]').forEach(function (b) {
+    b.addEventListener('click', function () { modal.close(); });
+  });
+  modal.addEventListener('click', function (e) {  // close only on clicks outside the panel
+    if (e.target !== modal) return;
+    var r = modal.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) modal.close();
+  });
+  modal.addEventListener('close', function () { if (opener) opener.focus(); });
+})();
+
+// Certificate viewer
+(function () {
+  var modal = document.getElementById('certModal');
+  if (!modal || typeof modal.showModal !== 'function') return;
+  var img = document.getElementById('certImg'), title = document.getElementById('certTitle');
+  var dl = document.getElementById('certDownload'), verify = document.getElementById('certVerify');
+  var opener = null;
+  document.querySelectorAll('[data-cert-src]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      opener = btn;
+      img.src = btn.dataset.certSrc;
+      img.alt = btn.dataset.certTitle + ' certificate';
+      title.textContent = btn.dataset.certTitle;
+      dl.href = btn.dataset.certSrc;
+      dl.setAttribute('download', 'Gaurav-Tongaria-' + btn.dataset.certSrc.split('/').pop());
+      verify.href = btn.dataset.certVerify;
+      modal.showModal();
+    });
+  });
+  modal.querySelector('[data-close-cert]').addEventListener('click', function () { modal.close(); });
+  modal.addEventListener('click', function (e) {
+    if (e.target !== modal) return;
+    var r = modal.getBoundingClientRect();
+    if (e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom) modal.close();
+  });
+  modal.addEventListener('close', function () { if (opener) opener.focus(); });
+})();
