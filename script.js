@@ -1,14 +1,3 @@
-// Scale the fixed 1440px canvas down to fit narrower viewports
-(function () {
-  var page = document.getElementById('page');
-  function fitPage() {
-    var scale = Math.min(1, document.documentElement.clientWidth / 1440);
-    page.style.zoom = scale < 1 ? scale : '';
-  }
-  fitPage();
-  window.addEventListener('resize', fitPage);
-})();
-
 // Typewriter effect on the hero highlight
 (function () {
   var words = ['business impact', 'measurable outcomes', 'seamless workflows'];
