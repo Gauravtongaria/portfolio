@@ -493,6 +493,11 @@ button { background: none; font: inherit; color: inherit; cursor: pointer; }
   .contact-chips { flex-wrap: wrap; justify-content: flex-start; }
   .contact-chip--grow { flex: 0 0 auto; }
   .titem-info { width: auto; flex: 1; }
+
+  /* Certifications: one uniform list, buttons aligned right */
+  .certs { flex-direction: column; align-items: stretch; }
+  .certs-col { flex: none; width: 100%; }
+  .certs .vdiv { display: none; }
 }
 
 @media (max-width: 900px) {
@@ -538,8 +543,6 @@ button { background: none; font: inherit; color: inherit; cursor: pointer; }
   .titem-org, .titem-role { white-space: normal; }
   .date-chip { order: -1; }
 
-  .certs { flex-direction: column; }
-  .certs .vdiv { width: 100%; height: 1px; }
   .beyond { flex-direction: column; gap: 16px; }
   .beyond .vdiv { width: 100%; height: 1px; }
   .rsection { gap: 24px; }
@@ -566,4 +569,177 @@ button { background: none; font: inherit; color: inherit; cursor: pointer; }
   .card-title { white-space: normal; }
   .card-meta { gap: 12px; }
   .connect-cards { grid-template-columns: 1fr; }
+}
+
+/* ============ Hero identity pill ============ */
+.status-pill {
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 8px 16px 8px 14px;
+  background: rgba(34,197,94,0.12);
+  border-bottom: 1px solid rgba(34,197,94,0.32);
+  border-radius: 700px;
+  box-shadow: 0 4px 24px 0 rgba(34,197,94,0.10);
+  font-size: 16px; white-space: nowrap;
+}
+.status-dot {
+  position: relative; width: 8px; height: 8px; border-radius: 50%;
+  background: #22c55e; flex-shrink: 0;
+}
+.status-dot::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%;
+  background: #22c55e; animation: status-pulse 2s ease-out infinite;
+}
+@keyframes status-pulse { 0% { transform: scale(1); opacity: .6; } 100% { transform: scale(2.6); opacity: 0; } }
+.status-name { font-weight: 600; color: #fff; }
+.status-sep { width: 1px; height: 14px; background: rgba(134,239,172,0.4); }
+.status-role { font-weight: 500; color: #86efac; }
+@media (max-width: 480px) {
+  .status-pill { font-size: 14px; gap: 8px; padding: 7px 14px 7px 12px; }
+}
+@media (prefers-reduced-motion: reduce) { .status-dot::after { animation: none; } }
+
+/* ============ Contact panel ============ */
+.btn-contact .ico { width: 22px; height: 22px; }
+.contact-modal {
+  width: min(440px, calc(100% - 32px)); max-height: calc(100dvh - 48px);
+  margin: auto; padding: 24px;
+  background: #14121c; color: #fff;
+  border: 1px solid rgba(255,255,255,0.12); border-radius: 16px;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.6), 0 0 0 1px rgba(107,86,255,0.08);
+}
+.contact-modal::backdrop { background: rgba(5,3,12,0.72); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.contact-modal[open] { display: flex; flex-direction: column; gap: 20px; animation: cm-in .22s ease-out; }
+@keyframes cm-in { from { opacity: 0; transform: translateY(8px) scale(.98); } to { opacity: 1; transform: none; } }
+.cm-handle { display: none; }
+.cm-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.cm-head h2 { font-weight: 600; font-size: 24px; line-height: 1.2; }
+.cm-status { display: flex; align-items: center; gap: 8px; margin-top: -8px; font-weight: 500; font-size: 13px; color: #86efac; }
+.cm-close {
+  display: grid; place-items: center; width: 40px; height: 40px; flex-shrink: 0;
+  border-radius: 8px; background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.72);
+}
+.cm-close:hover { background: rgba(255,255,255,0.12); color: #fff; }
+.cm-list { display: flex; flex-direction: column; gap: 8px; }
+.cm-row {
+  display: flex; align-items: center; gap: 12px;
+  padding: 12px; min-height: 64px;
+  background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.08); border-radius: 10px;
+}
+.cm-row { transition: background .15s, border-color .15s; }
+.cm-row:hover { background: rgba(255,255,255,0.08); border-color: rgba(156,142,255,0.4); }
+.cm-wa { color: #22c55e; }
+.cm-text { display: flex; flex-direction: column; gap: 2px; flex: 1; min-width: 0; }
+.cm-label { font-weight: 500; font-size: 12px; color: rgba(255,255,255,0.6); }
+.cm-value { font-weight: 500; font-size: 15px; color: #fff; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.cm-actions { display: flex; gap: 6px; flex-shrink: 0; }
+.cm-btn {
+  display: grid; place-items: center; min-width: 40px; height: 40px; padding: 0 12px;
+  border-radius: 8px; background: rgba(255,255,255,0.08);
+  font-weight: 600; font-size: 14px; color: #c9c1ff;
+}
+.cm-btn:hover { background: rgba(107,86,255,0.24); color: #fff; }
+.cm-btn.is-done { background: rgba(34,197,94,0.18); color: #86efac; }
+.cm-go { display: grid; place-items: center; width: 40px; height: 40px; color: rgba(255,255,255,0.6); flex-shrink: 0; }
+.cm-resume {
+  display: flex; gap: 8px; align-items: center; justify-content: center;
+  height: 48px; border-radius: 10px; background: #6b56ff;
+  font-weight: 600; font-size: 16px; color: #fff;
+}
+.cm-resume img { width: 20px; height: 20px; }
+.cm-resume:hover { background: #5a45f0; }
+.contact-modal :focus-visible { outline: 2px solid #9c8eff; outline-offset: 2px; }
+
+/* Phone: bottom sheet */
+@media (max-width: 600px) {
+  .contact-modal {
+    width: 100%; max-width: 100%; margin: auto 0 0; padding: 12px 16px calc(20px + env(safe-area-inset-bottom));
+    border-radius: 20px 20px 0 0; border-bottom: 0;
+  }
+  .contact-modal[open] { animation: cm-up .26s ease-out; gap: 16px; }
+  @keyframes cm-up { from { transform: translateY(100%); } to { transform: none; } }
+  .cm-handle { display: block; width: 40px; height: 4px; margin: 0 auto 4px; border-radius: 4px; background: rgba(255,255,255,0.24); }
+  .cm-head h2 { font-size: 22px; }
+}
+@media (prefers-reduced-motion: reduce) { .contact-modal[open] { animation: none; } }
+@media (max-width: 380px) { .cm-value { font-size: 14px; } .cm-row { gap: 10px; padding: 10px; } }
+.cm-row:hover .cm-go { color: #fff; }
+.cm-row:active { transform: scale(.99); }
+
+/* ============ Certificate viewer ============ */
+.icon-btn { cursor: pointer; transition: background .15s; }
+.icon-btn:hover { background: rgba(107,86,255,0.24); }
+.icon-btn:focus-visible { outline: 2px solid #9c8eff; outline-offset: 2px; }
+.cert-modal {
+  width: min(880px, calc(100% - 32px)); max-height: calc(100dvh - 32px);
+  margin: auto; padding: 20px;
+  background: #14121c; color: #fff;
+  border: 1px solid rgba(255,255,255,0.12); border-radius: 16px;
+  box-shadow: 0 24px 80px rgba(0,0,0,0.6);
+}
+.cert-modal::backdrop { background: rgba(5,3,12,0.8); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); }
+.cert-modal[open] { display: flex; flex-direction: column; gap: 16px; animation: cm-in .22s ease-out; }
+.cert-modal-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.cert-modal-head h2 { font-weight: 600; font-size: 18px; line-height: 1.3; }
+.cert-modal-img { border-radius: 10px; overflow: hidden; background: #f7f8fa; min-height: 0; }
+.cert-modal-img img { width: 100%; height: auto; max-height: calc(100dvh - 200px); object-fit: contain; }
+.cert-modal-actions { display: flex; gap: 12px; justify-content: flex-end; flex-wrap: wrap; }
+.cert-verify, .cert-download {
+  display: flex; gap: 8px; align-items: center; justify-content: center;
+  height: 44px; padding: 0 18px; border-radius: 8px;
+  font-weight: 600; font-size: 15px;
+}
+.cert-verify { background: rgba(255,255,255,0.08); color: #c9c1ff; }
+.cert-verify:hover { background: rgba(255,255,255,0.14); color: #fff; }
+.cert-download { background: #6b56ff; color: #fff; }
+.cert-download:hover { background: #5a45f0; }
+.cert-download img { width: 18px; height: 18px; }
+.cert-modal :focus-visible { outline: 2px solid #9c8eff; outline-offset: 2px; }
+@media (max-width: 600px) {
+  .cert-modal { padding: 16px; }
+  .cert-modal-head h2 { font-size: 16px; }
+  .cert-modal-actions { flex-direction: column-reverse; }
+  .cert-verify, .cert-download { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { .cert-modal[open] { animation: none; } }
+
+/* ============ Connect CTA (replaces contact cards) ============ */
+.connect-top { gap: 40px; }
+.connect-cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; width: 100%; padding-bottom: 8px; }
+.btn-talk, .btn-ghost {
+  display: inline-flex; gap: 8px; align-items: center; justify-content: center;
+  height: 48px; padding: 0 22px; border-radius: 8px;
+  font-weight: 600; font-size: 16px; white-space: nowrap;
+}
+.btn-talk { background: #6b56ff; color: #fff; }
+.btn-talk:hover { background: #5a45f0; }
+.btn-ghost { background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.24); color: #fff; }
+.btn-ghost:hover { background: rgba(255,255,255,0.12); }
+.btn-ghost img { width: 20px; height: 20px; }
+.btn-talk:focus-visible, .btn-ghost:focus-visible { outline: 2px solid #9c8eff; outline-offset: 2px; }
+.card-cta .cta-ext { width: 18px; height: 18px; }
+@media (max-width: 480px) { .btn-talk, .btn-ghost { flex: 1 1 100%; } }
+
+/* ============ Tablet hero: cap image height ============ */
+@media (max-width: 768px) {
+  :root { --hero-img-h: min(66.67vw, 400px); }
+  .hero { padding-top: calc(var(--hdr) + var(--hero-img-h) - 24px); }
+  .hero-img--front { height: var(--hero-img-h); object-position: center 35%; }
+  .hero-fade-left { top: calc(var(--hdr) + var(--hero-img-h) - 140px); }
+}
+
+/* ============ Typewriter: reserve room for the longest phrase ============ */
+/* All phrases sit in one grid cell; the hidden copies set the size, so the
+   headline never re-wraps while words are typed. Keep in sync with script.js. */
+.typed-wrap { display: inline-grid; vertical-align: top; }
+.typed-wrap > span { grid-area: 1 / 1; white-space: nowrap; }
+.typed-sizer { visibility: hidden; padding-right: 6px; }
+
+/* ============ Connect: compact availability chips on phones ============ */
+@media (max-width: 600px) {
+  .status-chips { gap: 8px 18px; justify-content: center; }
+  .status-chip { border: 0; padding: 0; gap: 6px; font-size: 13px; color: rgba(255,255,255,0.85); }
+}
+@media (max-width: 380px) {
+  .status-chips { gap: 8px 12px; }
+  .status-chip { font-size: 12px; gap: 5px; }
 }
